@@ -1,4 +1,5 @@
 """Ruční testy parseru – spustit: python tests/test_all.py (po gen_samples.py)."""
+import base64
 import sys
 from pathlib import Path
 
@@ -24,6 +25,18 @@ def fluids(result):
     return {m["item"]: m["count"] for m in result["fluids"]}
 
 
+def vox_names(result):
+    """Dekóduje voxely na sekvenci jmen bloků."""
+    v = result["voxels"]
+    raw = base64.b64decode(v["data"])
+    if v["bits"] == 16:
+        vals = [raw[i] | (raw[i + 1] << 8) for i in range(0, len(raw), 2)]
+    else:
+        vals = list(raw)
+    pal = [p["item"] for p in v["palette"]]
+    return v, [pal[i] for i in vals]
+
+
 def run():
     lit = parse_schematic("sample.litematic", (SAMPLES / "sample.litematic").read_bytes())
     sch = parse_schematic("sample.schem", (SAMPLES / "sample.schem").read_bytes())
@@ -45,6 +58,17 @@ def run():
     ents = {e["item"]: e["count"] for e in sch["entities"]}
     check("schem:item_frame", ents.get("item_frame", 0), 1)
 
+    # voxely: oba formáty musí dát stejnou sekvenci bloků
+    vl, names_l = vox_names(lit)
+    vs, names_s = vox_names(sch)
+    check("voxels:dims", (vl["sx"], vl["sy"], vl["sz"]), (62, 1, 1))
+    check("voxels:len", len(names_l), 62)
+    check("voxels:nonair", sum(1 for x in names_l if x != "air"), 55)
+    check("voxels:parita", names_l, names_s)
+    check("voxels:door", "oak_door" in names_l, True)
+    colors_ok = all(p["color"].startswith("#") and len(p["color"]) == 7 for p in vl["palette"])
+    check("voxels:barvy", colors_ok, True)
+
     mc = parse_schematic("sample.schematic", (SAMPLES / "sample.schematic").read_bytes())
     m = mats(mc)
     for k, v in {"red_wool": 3, "spruce_planks": 2, "stone_brick_slab": 4,
@@ -55,6 +79,10 @@ def run():
     check("mcedit:legacy-unknown", ign.get("legacy 253:0", 0), 1)
     ents = {e["item"]: e["count"] for e in mc["entities"]}
     check("mcedit:item_frame", ents.get("item_frame", 0), 1)
+    vm, names_m = vox_names(mc)
+    check("mcedit:voxels-nonair", sum(1 for x in names_m if x != "air"), 12)
+    check("mcedit:voxels-unknown", "unknown" in names_m, True)
+    check("mcedit:voxels-door-upper", names_m.count("oak_door"), 2)
 
     st = parse_schematic("sample.nbt", (SAMPLES / "sample.nbt").read_bytes())
     m = mats(st)
@@ -73,6 +101,9 @@ def run():
     check("demo:poppy", dm.get("poppy", 0), 1)
     if not dm.get("cobblestone"):
         FAILS.append("demo: chybí cobblestone")
+    vd, names_d = vox_names(demo)
+    check("demo:voxels-dims", (vd["sx"], vd["sy"], vd["sz"]), (9, 6, 9))
+    check("demo:voxels-nonair", sum(1 for x in names_d if x != "air"), demo["totalBlocks"])
 
     if FAILS:
         print("SELHALO:")

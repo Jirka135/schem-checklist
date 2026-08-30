@@ -2,7 +2,8 @@
 
 Malá self-hosted webovka: nahraješ minecraftí schematik a dostaneš **checklist
 materiálu**, který na stavbu potřebuješ — počty, stacky, shulkery, odškrtávání
-s ukládáním postupu (v prohlížeči, per soubor).
+s ukládáním postupu (v prohlížeči, per soubor) — a **3D náhled** modelu
+s režimem prohlížení po vrstvách.
 
 Žádná databáze, žádné účty, soubory se nikam neposílají — všechno se spočítá
 na tvém serveru a zapomene.
@@ -58,6 +59,20 @@ Jen pozor: na čistém HTTP (bez HTTPS) prohlížeč nemá `crypto.subtle`, tak�
 postup checklistu ukládá pod klíčem `jméno+velikost souboru` místo hashe — funguje
 to taky, jen hůř pozná přejmenovaný soubor.
 
+## 3D náhled
+
+Po nahrání souboru se pod souhrnem vykreslí barevný voxel model (three.js,
+bundlované ve `app/static/vendor/`, MIT). Ovládání:
+
+- myš: levé tlačítko otáčí, kolečko zoomuje, pravé posouvá
+- **celý model / po vrstvu / jen vrstva** + slider vrstev — ideální na stavění
+  po vrstvách (k tomu tlačítko **Shora** pro půdorys aktuální vrstvy)
+- **PNG** uloží aktuální pohled jako obrázek
+
+Barvy bloků jsou přibližné (heuristika v `app/colors.py`), žádné originální
+textury se nepoužívají. Modely nad ~16 M bloků 3D náhled přeskočí (checklist
+funguje dál).
+
 ## Jak se počítá materiál
 
 - dveře, postele a vysoké květiny zabírají 2 bloky → počítají se **1×**
@@ -86,5 +101,7 @@ který si můžeš v UI načíst tlačítkem **Zkusit demo**.
 - legacy `.schematic` mapování je best‑effort (vanilla 1.12); neznámá ID
   skončí viditelně v sekci Ignorované jako `legacy id:data`
 - velké litematiky (miliony bloků) se parsují pár sekund — je to čistý Python
+- 3D náhled ukazuje kostky v barvách bloků, ne tvary/textury (schody, ploty
+  a dveře jsou plné kostky)
 - počty jsou „co je potřeba položit", ne crafting rozpad (jako materiálovka
   v Litematice, ne crafting kalkulačka)

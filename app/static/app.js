@@ -94,6 +94,11 @@ function show(data, storeKey) {
   renderMeta();
   renderSections();
   renderRows();
+  if (window.SchemViewer) {
+    if (data.voxels) window.SchemViewer.show(data.voxels, data.name);
+    else if (data.voxelsNote) window.SchemViewer.showNote(data.voxelsNote);
+    else window.SchemViewer.hide();
+  }
   $("#result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 

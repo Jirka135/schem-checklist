@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from .parsers import parse_schematic
@@ -10,6 +11,7 @@ MAX_BYTES = 64 * 1024 * 1024
 STATIC_DIR = Path(__file__).parent / "static"
 
 app = FastAPI(title="Schem Checklist", docs_url=None, redoc_url=None)
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 
 @app.post("/api/parse")

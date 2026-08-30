@@ -6,6 +6,7 @@
 <title>Schem Checklist</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧱</text></svg>">
 <link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header>
@@ -45,6 +46,27 @@
         <button class="btn ghost" id="btn-reset" type="button">Reset ✓</button>
       </div>
     </div>
+    <div class="card" id="viewer-card" hidden>
+      <h3>🧊 3D náhled</h3>
+      <div class="viewer-controls">
+        <select id="v-mode" title="Režim vrstev">
+          <option value="all">celý model</option>
+          <option value="upto">po vrstvu</option>
+          <option value="single">jen vrstva</option>
+        </select>
+        <input type="range" id="v-layer" min="1" max="1" value="1" step="1" disabled>
+        <span id="v-layer-label" class="muted small"></span>
+        <span class="spacer"></span>
+        <button class="btn ghost" id="v-top" type="button">Shora</button>
+        <button class="btn ghost" id="v-iso" type="button">Izo</button>
+        <button class="btn ghost" id="v-png" type="button">PNG</button>
+      </div>
+      <div id="viewer-wrap">
+        <canvas id="viewer-canvas"></canvas>
+        <div id="v-note" class="muted small" hidden></div>
+      </div>
+      <p class="muted small viewer-hint">Levé tlačítko otáčí · kolečko zoomuje · pravé tlačítko posouvá</p>
+    </div>
     <div id="sections"></div>
   </section>
 </main>
@@ -52,5 +74,6 @@
   <p>Běží u tebe · soubory se nikam neposílají, checklist se pamatuje v prohlížeči (per soubor).</p>
 </footer>
 <script src="/app.js"></script>
+<script type="module" src="/viewer.js"></script>
 </body>
 </html>
