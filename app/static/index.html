@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schem Checklist</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧱</text></svg>">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>🧱 Schem Checklist</h1>
+  <p class="tag">Nahraj minecraftí schematik a dostaneš checklist materiálu, který na stavbu potřebuješ.</p>
+</header>
+<main>
+  <section id="upload-card" class="card">
+    <div id="drop">
+      <div class="drop-big">Přetáhni sem soubor <span class="muted">nebo klikni pro výběr</span></div>
+      <div class="drop-small">.litematic · .schem (WorldEdit) · .schematic (MCEdit) · .nbt (structure block) — max 64 MB</div>
+    </div>
+    <input type="file" id="file" accept=".litematic,.schem,.schematic,.nbt" hidden>
+    <div class="upload-foot">
+      <span id="status" class="muted"></span>
+      <button id="btn-demo" class="btn ghost" type="button">Zkusit demo</button>
+    </div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card" id="meta-card">
+      <div class="meta-head">
+        <h2 id="schem-name"></h2>
+        <span id="schem-format" class="chip"></span>
+      </div>
+      <div class="chips" id="meta-chips"></div>
+      <div class="progress-wrap">
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="progress-text" class="muted"></div>
+      </div>
+      <div class="controls">
+        <input type="search" id="search" placeholder="Hledat položku…">
+        <label class="check"><input type="checkbox" id="hide-done"> skrýt hotové</label>
+        <span class="spacer"></span>
+        <button class="btn" id="btn-copy" type="button">Kopírovat seznam</button>
+        <button class="btn" id="btn-csv" type="button">Stáhnout CSV</button>
+        <button class="btn ghost" id="btn-reset" type="button">Reset ✓</button>
+      </div>
+    </div>
+    <div id="sections"></div>
+  </section>
+</main>
+<footer>
+  <p>Běží u tebe · soubory se nikam neposílají, checklist se pamatuje v prohlížeči (per soubor).</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
