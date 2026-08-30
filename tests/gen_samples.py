@@ -310,14 +310,28 @@ def build_cottage():
             put(7, y, z, "oak_planks")
     put(4, 1, 7, "oak_door", half="lower", facing="south", hinge="left", open="false", powered="false")
     put(4, 2, 7, "oak_door", half="upper", facing="south", hinge="left", open="false", powered="false")
-    for (x, z) in ((2, 1), (6, 1), (1, 4), (7, 4)):   # okna
-        put(x, 2, z, "glass_pane")
-    for x in range(SX):                       # střecha
+    for (x, z) in ((2, 1), (6, 1)):           # okna v z-stěnách
+        put(x, 2, z, "glass_pane", east="true", west="true")
+    for (x, z) in ((1, 4), (7, 4)):           # okna v x-stěnách
+        put(x, 2, z, "glass_pane", north="true", south="true")
+    for x in range(SX):                       # střecha: kraj ze schodů, střed z prken
         for z in range(SZ):
-            put(x, 4, z, "spruce_planks")
+            if x == 0:
+                put(x, 4, z, "spruce_stairs", facing="east", half="bottom", shape="straight")
+            elif x == SX - 1:
+                put(x, 4, z, "spruce_stairs", facing="west", half="bottom", shape="straight")
+            elif z == 0:
+                put(x, 4, z, "spruce_stairs", facing="south", half="bottom", shape="straight")
+            elif z == SZ - 1:
+                put(x, 4, z, "spruce_stairs", facing="north", half="bottom", shape="straight")
+            else:
+                put(x, 4, z, "spruce_planks")
     for x in range(2, 7):
         for z in range(2, 7):
             put(x, 5, z, "spruce_slab", type="bottom")
+    put(3, 1, 8, "oak_fence")                 # plot u vchodu
+    put(5, 1, 8, "oak_fence")
+    put(0, 1, 0, "snow", layers="3")          # závěj v rohu
     put(2, 1, 2, "red_bed", part="foot", facing="south")
     put(2, 1, 3, "red_bed", part="head", facing="south")
     put(6, 1, 2, "crafting_table")

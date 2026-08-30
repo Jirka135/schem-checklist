@@ -99,6 +99,9 @@ def run():
     check("demo:torch", dm.get("torch", 0), 2)
     check("demo:flower_pot", dm.get("flower_pot", 0), 1)
     check("demo:poppy", dm.get("poppy", 0), 1)
+    check("demo:spruce_stairs", dm.get("spruce_stairs", 0), 32)
+    check("demo:oak_fence", dm.get("oak_fence", 0), 2)
+    check("demo:snow", dm.get("snow", 0), 3)
     if not dm.get("cobblestone"):
         FAILS.append("demo: chybí cobblestone")
     vd, names_d = vox_names(demo)

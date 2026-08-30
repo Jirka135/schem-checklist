@@ -81,7 +81,8 @@ def _parse_litematic(root, stem, want_voxels):
             counts = [0] * len(pal)
             plen = len(pal)
             if grid is not None:
-                viz = [grid.viz_index(e.get("Name", "minecraft:air")) for e in pal]
+                viz = [grid.viz_index(e.get("Name", "minecraft:air"),
+                                      _strprops(e.get("Properties") or {})) for e in pal]
                 gdata = grid.data
                 gsx, gsz = grid.sx, grid.sz
                 ox, oy, oz = (mn[a] - g0[a] for a in range(3))
@@ -187,7 +188,8 @@ def _parse_sponge(sch, stem, want_voxels):
                 vz = viz_cache.get(v)
                 if vz is None:
                     state = inv.get(v)
-                    vz = grid.viz_index(state.partition("[")[0] if state else "minecraft:air")
+                    sname, sprops = _parse_state_string(state) if state else ("minecraft:air", {})
+                    vz = grid.viz_index(sname, sprops)
                     viz_cache[v] = vz
                 if vz:
                     gdata[i] = vz
@@ -254,7 +256,8 @@ def _parse_structure(root, stem, want_voxels):
         pal = pals[0] if pals else []
     vol = sx * sy * sz
     grid = VoxelGrid(sx, sy, sz) if want_voxels and 0 < vol <= MAX_VIZ_VOLUME else None
-    viz = [grid.viz_index(e.get("Name", "minecraft:air")) for e in pal] if grid is not None else None
+    viz = ([grid.viz_index(e.get("Name", "minecraft:air"), _strprops(e.get("Properties") or {}))
+            for e in pal] if grid is not None else None)
 
     idx_counts = Counter()
     for b in root.get("blocks") or []:
@@ -327,7 +330,7 @@ def _parse_mcedit(root, stem, want_voxels):
                 elif res is None:
                     vz = 0
                 else:
-                    vz = grid.viz_index("minecraft:" + res[0])
+                    vz = grid.viz_index("minecraft:" + res[0], res[1])
                 viz_cache[key] = vz
             if vz:
                 gdata[i] = vz
